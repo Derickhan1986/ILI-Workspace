@@ -23,6 +23,17 @@ The app remembers the selected path in `active-database.json` under the default 
 
 Before upgrading, close the app and back up your data. Extract the new release into its own directory and confirm the active path before editing. Store external reports, source workbooks and custom Python environments separately. Copying a database preserves references to them but does not duplicate those files.
 
+## Explore Cedar Creek
+
+[Download the sample database](https://raw.githubusercontent.com/Derickhan1986/ILI-Workspace/main/downloads/Cedar-Creek-Demo.sqlite3) separately from the application ZIP. If you use Git, copy `downloads/Cedar-Creek-Demo.sqlite3` outside the checkout. Work on a local copy so you can start over. The data and local XY coordinates are fictional and intended for training only.
+
+1. Click **Database…** and note your current path. Choose **Open existing database…** and select the sample copy. This switches workspaces without merging records.
+2. Expand **Demo → Cedar Creek** in Project Explorer. Select **2026 Combo ILI** and click **Open ILI**.
+3. Press **Ctrl+K**, enter `D-117` and press **Enter**. The dent is on joint **J-125** at **309.03 m**, with a clock position of **04:25**, a length of **86 mm** and a width of **81 mm**.
+4. Click **Plan → Locate selection**. Choose **Full line** to view the route. Try entering `166..472` in the inspection search field and pressing **Enter** to zoom the profiles to the range in the screenshot.
+5. Explore the 15 dents, 16 metal loss features and 7 cracks. The 61 girth welds span 60 joints. The IMU and continuous strain series each have 1,441 samples at 0.5 m intervals. All records are in the database. There is no external vendor workbook to open.
+6. When finished, use **Database… → Open existing database…** to reopen the file you noted in step 1. If you started in the default database, you can use **Open default database**. Leaving the sample selected will reopen it on the next launch.
+
 ## First inspection
 
 - In **Projects**, search in Project Explorer to narrow the pipeline list. The heading counts matching items and their parents. The ILIs column counts all inspections on each pipeline. Select a row to enable **+ ILI** or double-click for information. Existing cards open read only. Choose **Edit** to make changes.

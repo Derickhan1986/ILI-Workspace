@@ -8,6 +8,17 @@ Version 1.1.0 adds **Database…** to the status bar. Choose where to store your
 
 To sync the [downloads folder](downloads/) in VS Code, pull `main` with Git LFS enabled. If the ZIP is a small text pointer, run `git lfs pull --include="downloads/Pipeline-Integrity-Platform-1.1.0-windows-x64.zip"` in the repository terminal.
 
+## Try the Cedar Creek sample
+
+[Download Cedar-Creek-Demo.sqlite3](https://raw.githubusercontent.com/Derickhan1986/ILI-Workspace/main/downloads/Cedar-Creek-Demo.sqlite3) (536 KiB). VS Code users can find the same file in `downloads/`. The sample contains only fictional data for training. No workbook import is required.
+
+1. Copy the sample to a writable local folder outside the app and Git checkout. In version 1.1.0, click **Database…** and note the path of your current database.
+2. Choose **Open existing database…** and select your copy. Expand **Demo → Cedar Creek** in Project Explorer and double-click **2026 Combo ILI**.
+3. Press **Ctrl+K**, type `D-117` and press **Enter**. Click **Plan** and choose **Locate selection** to see the dent on the route.
+4. Use **Database…** to reopen your original database when finished. The app remembers the last file you opened.
+
+[Explore the sample](V1_Guide.md#explore-cedar-creek)
+
 ## Inspection workspace
 
 The fictional Cedar Creek inspection contains 38 features along a 720 m pipeline. Select dent **D-117** at 309.03 m to see its clock position and dimensions alongside the strain and elevation profiles.
@@ -16,7 +27,7 @@ The fictional Cedar Creek inspection contains 38 features along a 720 m pipeline
 
 ## Plan View
 
-Follow the same dent along the IMU centerline. The labels identify dents, cracks and metal loss. Both screenshots use synthetic data. The sample inspection is for illustration only and is not included in the download.
+Follow the same dent along the IMU centerline. The labels identify dents, cracks and metal loss. Choose **Full line** to see the entire 720 m route.
 
 ![Plan View of the synthetic Cedar Creek pipeline with D-117 selected near the first bend](docs/plan.png)
 
