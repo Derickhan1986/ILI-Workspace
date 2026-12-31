@@ -4,6 +4,8 @@ Pipeline Integrity Platform brings pipeline in-line inspection (ILI) data into o
 
 **[Download Windows x64 ZIP · v1.0.2](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.2/Pipeline-Integrity-Platform-1.0.2-windows-x64.zip)** · [Release notes](https://github.com/Derickhan1986/ILI-Workspace/releases/tag/v1.0.2) · [User guide](V1_Guide.md) · [Plugin SDK](sdk/SDK.md)
 
+The [downloads folder](downloads/) on `main` includes the same v1.0.2 portable ZIP via Git LFS and its SHA-256 checksum. A full LFS checkout downloads 182,396,867 bytes for the ZIP. A small text file starting with `version https://git-lfs.github.com/spec/v1` is a pointer. For a browser download, use the release link above.
+
 ## Inspection workspace
 
 The fictional Cedar Creek inspection contains 38 features along a 720 m pipeline. Select dent **D-117** at 309.03 m to see its clock position and dimensions alongside the strain and elevation profiles.
