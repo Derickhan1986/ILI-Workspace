@@ -1,16 +1,27 @@
-# Pipeline Integrity Platform user guide
+# Pipeline Integrity Platform 1.1.0 user guide
 
 Designed and developed by **Derick (Dong Han)** · [@Derickhan1986](https://github.com/Derickhan1986)
 
 ## Start on Windows x64
 
-1. [Download Pipeline-Integrity-Platform-1.0.2-windows-x64.zip](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.2/Pipeline-Integrity-Platform-1.0.2-windows-x64.zip) and choose **Extract All** in Windows Explorer. Use a short, writable local path.
+1. [Download Pipeline-Integrity-Platform-1.1.0-windows-x64.zip](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.1.0/Pipeline-Integrity-Platform-1.1.0-windows-x64.zip) and choose **Extract All** in Windows Explorer. Use a new, writable local folder outside the checkout.
 2. Open the extracted **Pipeline Integrity Platform** folder and double-click **`Pipeline Integrity Platform.exe`**. Keep the entire folder together. No installer or separate Python installation is required.
 3. Select **New pipeline**, add an inspection with **+ ILI**, then choose **Data → Import Data** to open a vendor report.
 
-GitHub's **Source code** downloads contain documentation, the SDK and examples only. The Windows executable is unsigned. You can check the ZIP against the [SHA-256 checksum](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.2/Pipeline-Integrity-Platform-1.0.2-windows-x64.zip.sha256) with `Get-FileHash .\Pipeline-Integrity-Platform-1.0.2-windows-x64.zip -Algorithm SHA256` in PowerShell.
+The Windows executable is unsigned. In PowerShell, open the folder containing the ZIP and run `Get-FileHash .\Pipeline-Integrity-Platform-1.1.0-windows-x64.zip -Algorithm SHA256`. Compare the result with the [SHA-256 checksum](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.1.0/Pipeline-Integrity-Platform-1.1.0-windows-x64.zip.sha256).
 
-The database, mappings, layout and registered tool paths are stored in `%LOCALAPPDATA%\Pipeline Integrity Platform` for your Windows account. Hover over the status bar to check the database path. Close the app and back up this data folder before upgrading. Extract each new release into a fresh folder. Moving or deleting the program folder leaves the data in place.
+## Choose your database
+
+Open **Database…** in the status bar to check the full path. On first launch the application reuses `%LOCALAPPDATA%\Pipeline Integrity Platform\workspace.sqlite3` if present. Otherwise it creates an empty default database.
+
+- **Save a copy and switch…** copies the current records and settings into a new location and immediately opens the copy. Use this to move your work without reimporting. The original stays in place. Later edits affect only the active copy.
+- **Open existing database…** opens a compatible workspace. Choose only trusted files and check the associated tool settings. **Open default database** returns to the original default file if available.
+- **New empty database…** starts a separate project database. Use a new file name ending in `.sqlite3`, `.sqlite` or `.db`. Creating or copying never replaces an existing database.
+- Close running tools before switching. Keep the database in a writable local directory outside the program folder. Avoid shared or synchronized folders for a live database.
+
+The app remembers the selected path in `active-database.json` under the default profile directory for this Windows account. If the file is missing or incompatible, reconnect the drive or select the correct file. Canceling recovery leaves the previous selection unchanged. Older builds that predate this setting still use the default location.
+
+Before upgrading, close the app and back up your data. Extract the new release into its own directory and confirm the active path before editing. Store external reports, source workbooks and custom Python environments separately. Copying a database preserves references to them but does not duplicate those files.
 
 ## First inspection
 
@@ -121,7 +132,7 @@ Deleting an ILI removes its imported rows, repairs referencing that run and its 
 
 ## Backup and recovery
 
-The normal folder is `%LOCALAPPDATA%\Pipeline Integrity Platform`. Check the status-bar tooltip. The live file is `workspace.sqlite3`. The adjacent layout, mapping library and tool authorization files are separate user settings. Store backups under the same access controls as the original inspection data.
+Use **Database…** to identify the active file before making a backup. The adjacent layout, mapping library and tool authorization files are separate user settings. Store backups under the same access controls as the original inspection data.
 
 1. Close all app windows and tools. Wait for the process to exit. If a journal, WAL or SHM file remains, preserve the whole folder and ask the database owner to make a consistent SQLite backup. Do not discard sidecars.
 2. For a clean closed database, copy the database and associated settings to a new dated directory. Keep original reports, external tool output folders and approved tool packages separately. Record the app version. Compare source and backup SHA-256 with PowerShell `Get-FileHash`.

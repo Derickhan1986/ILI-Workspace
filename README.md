@@ -2,11 +2,11 @@
 
 Pipeline Integrity Platform brings pipeline in-line inspection (ILI) data into one Windows desktop workspace. Organize pipelines and inspections, map Excel or CSV fields, trace records to their source rows and explore inspection results in linked tables and views.
 
-**[Windows x64 ZIP with database selection](downloads/Pipeline-Integrity-Platform-M8-Database-windows-x64.zip)** · [SHA-256](downloads/Pipeline-Integrity-Platform-M8-Database-windows-x64.zip.sha256) · [Plugin SDK](sdk/SDK.md)
+**[Download Windows x64 ZIP · v1.1.0](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.1.0/Pipeline-Integrity-Platform-1.1.0-windows-x64.zip)** · [Release notes](https://github.com/Derickhan1986/ILI-Workspace/releases/tag/v1.1.0) · [SHA-256](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.1.0/Pipeline-Integrity-Platform-1.1.0-windows-x64.zip.sha256) · [User guide](V1_Guide.md) · [Plugin SDK](sdk/SDK.md)
 
-The **M8-Database** preview adds a **Database…** button to the status bar. It still displays version 1.0.2. The [original v1.0.2 release](https://github.com/Derickhan1986/ILI-Workspace/releases/tag/v1.0.2) uses the default database location. Both portable builds are in [downloads](downloads/) on `main`.
+Version 1.1.0 adds **Database…** to the status bar. Choose where to store your work, switch between projects, or save a copy before upgrading. Existing databases open without reimporting your inspections.
 
-To sync in VS Code, use Git with Git LFS enabled and pull `main`. The new ZIP is 182,192,336 bytes. If you see a small text pointer, run `git lfs pull --include="downloads/*M8-Database*.zip"` in the repository terminal.
+To sync the [downloads folder](downloads/) in VS Code, pull `main` with Git LFS enabled. If the ZIP is a small text pointer, run `git lfs pull --include="downloads/Pipeline-Integrity-Platform-1.1.0-windows-x64.zip"` in the repository terminal.
 
 ## Inspection workspace
 
@@ -22,11 +22,11 @@ Follow the same dent along the IMU centerline. The labels identify dents, cracks
 
 ## Get started
 
-1. Select `Pipeline-Integrity-Platform-M8-Database-windows-x64.zip` in the downloads folder and choose **Extract All** in Windows Explorer. Use a new, writable local folder outside the checkout.
+1. [Download Pipeline-Integrity-Platform-1.1.0-windows-x64.zip](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.1.0/Pipeline-Integrity-Platform-1.1.0-windows-x64.zip) and choose **Extract All** in Windows Explorer. Use a new, writable local folder outside the checkout.
 2. Open the extracted **Pipeline Integrity Platform** folder and double-click **`Pipeline Integrity Platform.exe`**. Keep the entire folder together. No installer or separate Python installation is required.
 3. Select **New pipeline**, add an inspection with **+ ILI**, then choose **Data → Import Data** to open a vendor report.
 
-The Windows executable is unsigned. To verify the ZIP, run `Get-FileHash .\downloads\Pipeline-Integrity-Platform-M8-Database-windows-x64.zip -Algorithm SHA256` in PowerShell from the repository root. Compare the result with the adjacent `.sha256` file.
+The Windows executable is unsigned. In PowerShell, open the folder containing the ZIP and run `Get-FileHash .\Pipeline-Integrity-Platform-1.1.0-windows-x64.zip -Algorithm SHA256`. Compare the result with the [SHA-256 checksum](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.1.0/Pipeline-Integrity-Platform-1.1.0-windows-x64.zip.sha256).
 
 <details>
 <summary>Show the start screen</summary>
@@ -37,9 +37,9 @@ The Windows executable is unsigned. To verify the ZIP, run `Get-FileHash .\downl
 
 ## Data and upgrades
 
-The default database is under `%LOCALAPPDATA%\Pipeline Integrity Platform`. In the M8-Database preview, choose **Database… → Save a copy and switch…** to copy your records and settings to a new local folder. The original stays in place. Choose **Open existing database…** to reuse an existing workspace. The app remembers your selection for this Windows account.
+The default database is under `%LOCALAPPDATA%\Pipeline Integrity Platform`. Choose **Database… → Save a copy and switch…** to copy your records and settings to a new local folder. The original stays in place. Choose **Open existing database…** to reuse an existing workspace. The app remembers your selection for this Windows account.
 
-Keep the active database outside the program and sync folders. Close the app and back up the active database and adjacent settings before upgrading. See the included `V1_Guide.md` for recovery steps.
+Keep the active database outside the program and sync folders. Close the app and back up the active database and adjacent settings before upgrading. See the [user guide](V1_Guide.md#backup-and-recovery) for recovery steps.
 
 ## Python plugins
 
