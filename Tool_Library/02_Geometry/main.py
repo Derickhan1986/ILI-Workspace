@@ -42,7 +42,7 @@ def run(context, results):
     factor.setValue(1.0)
     row.addRow("Demo factor", factor)
     documents = QStandardPaths.writableLocation(QStandardPaths.DocumentsLocation)
-    dest = W.QLineEdit(str(Path(documents or Path.home()) / "ILI Workspace" / "Reports"))
+    dest = W.QLineEdit(str(Path(documents or Path.home()) / "PIP" / "Reports"))
     pick = W.QPushButton("Browse…")
 
     def browse():

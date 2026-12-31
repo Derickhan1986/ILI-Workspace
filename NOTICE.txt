@@ -1,4 +1,4 @@
-ILI Workspace and ILI Tool SDK
+PIP and ILI Tool SDK
 Pipeline Integrity Platform
 
 Designed and developed by Derick (Dong Han)

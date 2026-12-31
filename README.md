@@ -1,20 +1,35 @@
-# ILI Workspace
+# PIP · Pipeline Integrity Platform
 
-A Windows desktop application for working with pipeline in-line inspection (ILI) data. Organize pipelines and inspections, map Excel or CSV fields, trace records to their source rows and explore inspection results in linked tables and views.
+PIP brings pipeline in-line inspection (ILI) data into one Windows desktop workspace. Organize pipelines and inspections, map Excel or CSV fields, trace records to their source rows and explore inspection results in linked tables and views.
 
-**[Download Windows x64 ZIP · v1.0.0](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.0/ILI-Workspace-1.0.0-windows-x64.zip)** · [Release notes](https://github.com/Derickhan1986/ILI-Workspace/releases/tag/v1.0.0) · [User guide](V1_Guide.md) · [Plugin SDK](sdk/SDK.md)
+**[Download Windows x64 ZIP · v1.0.1](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.1/PIP-1.0.1-windows-x64.zip)** · [Release notes](https://github.com/Derickhan1986/ILI-Workspace/releases/tag/v1.0.1) · [User guide](V1_Guide.md) · [Plugin SDK](sdk/SDK.md)
 
-![ILI Workspace showing the steps to start a pipeline project](docs/workspace.png)
+## Inspection workspace
+
+The fictional Cedar Creek inspection contains 38 features along a 720 m pipeline. Select dent **D-117** at 309.03 m to see its clock position and dimensions alongside the strain and elevation profiles.
+
+![PIP showing dent D-117 in the inspection table, pipe cross-section and strain plots](docs/main.png)
+
+## Plan View
+
+Follow the same dent along the IMU centerline. The labels identify dents, cracks and metal loss. Both screenshots use synthetic data. The sample inspection is for illustration only and is not included in the download.
+
+![Plan View of the synthetic Cedar Creek pipeline with D-117 selected near the first bend](docs/plan.png)
 
 ## Get started
 
-1. [Download ILI-Workspace-1.0.0-windows-x64.zip](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.0/ILI-Workspace-1.0.0-windows-x64.zip) and choose **Extract All** in Windows Explorer. Use a short, writable local path.
-2. Open the extracted **ILI Workspace** folder and double-click **`ILI_Workspace.exe`**. Keep the entire folder together. No installer or separate Python installation is required.
+1. [Download PIP-1.0.1-windows-x64.zip](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.1/PIP-1.0.1-windows-x64.zip) and choose **Extract All** in Windows Explorer. Use a short, writable local path.
+2. Open the extracted **PIP** folder and double-click **`PIP.exe`**. Keep the entire folder together. No installer or separate Python installation is required.
 3. Select **New pipeline**, add an inspection with **+ ILI**, then choose **Data → Import Data** to open a vendor report.
 
-**中文快速开始** · 下载上面的 Windows x64 ZIP，完整解压后双击 `ILI_Workspace.exe`。无需安装软件或 Python。请保留整个文件夹。
+GitHub's **Source code** downloads contain documentation, the SDK and examples only. The Windows executable is unsigned. You can check the ZIP against the [SHA-256 checksum](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.1/PIP-1.0.1-windows-x64.zip.sha256) with `Get-FileHash .\PIP-1.0.1-windows-x64.zip -Algorithm SHA256` in PowerShell.
 
-GitHub's **Source code** downloads contain documentation, the SDK and examples only. The Windows executable is unsigned. You can check the ZIP against the [SHA-256 checksum](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.0/ILI-Workspace-1.0.0-windows-x64.zip.sha256) with `Get-FileHash .\ILI-Workspace-1.0.0-windows-x64.zip -Algorithm SHA256` in PowerShell.
+<details>
+<summary>Show the start screen</summary>
+
+![PIP project explorer with a new workspace](docs/workspace.png)
+
+</details>
 
 ## Data and upgrades
 
@@ -28,7 +43,7 @@ To build a tool, copy an [example](Tool_Library) into a separate writable folder
 
 Omit `python` to use the bundled interpreter. For additional dependencies, create a virtual environment in your tool folder using your own Python, install the required packages there and set `"python": ".venv/Scripts/python.exe"` in `tool.json`. Keep the bundled runtime unchanged.
 
-[API reference](sdk/SDK.md) · [插件开发指南](sdk/TOOL_DEVELOPMENT_GUIDE.md) · [Field catalog](sdk/FIELD_CATALOG.json)
+[API reference](sdk/SDK.md) · [Plugin development guide](sdk/TOOL_DEVELOPMENT_GUIDE.md) · [Field catalog](sdk/FIELD_CATALOG.json)
 
 ## Credits and notices
 

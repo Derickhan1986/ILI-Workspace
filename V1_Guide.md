@@ -1,16 +1,14 @@
-# ILI Workspace · User guide
+# PIP · Pipeline Integrity Platform user guide
 
 Designed and developed by **Derick (Dong Han)** · [@Derickhan1986](https://github.com/Derickhan1986)
 
 ## Start on Windows x64
 
-1. [Download ILI-Workspace-1.0.0-windows-x64.zip](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.0/ILI-Workspace-1.0.0-windows-x64.zip) and choose **Extract All** in Windows Explorer. Use a short, writable local path.
-2. Open the extracted **ILI Workspace** folder and double-click **`ILI_Workspace.exe`**. Keep the entire folder together. No installer or separate Python installation is required.
+1. [Download PIP-1.0.1-windows-x64.zip](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.1/PIP-1.0.1-windows-x64.zip) and choose **Extract All** in Windows Explorer. Use a short, writable local path.
+2. Open the extracted **PIP** folder and double-click **`PIP.exe`**. Keep the entire folder together. No installer or separate Python installation is required.
 3. Select **New pipeline**, add an inspection with **+ ILI**, then choose **Data → Import Data** to open a vendor report.
 
-**中文快速开始** · 下载上面的 Windows x64 ZIP，完整解压后双击 `ILI_Workspace.exe`。无需安装软件或 Python。请保留整个文件夹。
-
-GitHub's **Source code** downloads contain documentation, the SDK and examples only. The Windows executable is unsigned. You can check the ZIP against the [SHA-256 checksum](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.0/ILI-Workspace-1.0.0-windows-x64.zip.sha256) with `Get-FileHash .\ILI-Workspace-1.0.0-windows-x64.zip -Algorithm SHA256` in PowerShell.
+GitHub's **Source code** downloads contain documentation, the SDK and examples only. The Windows executable is unsigned. You can check the ZIP against the [SHA-256 checksum](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.1/PIP-1.0.1-windows-x64.zip.sha256) with `Get-FileHash .\PIP-1.0.1-windows-x64.zip -Algorithm SHA256` in PowerShell.
 
 The database, mappings, layout and registered tool paths are stored in `%LOCALAPPDATA%\Pipeline Integrity Platform` for your Windows account. Hover over the status bar to check the database path. Close the app and back up this data folder before upgrading. Extract each new release into a fresh folder. Moving or deleting the program folder leaves the data in place.
 
@@ -143,7 +141,7 @@ $copy = Join-Path $folder 'workspace.sqlite3'
 if ((Get-FileHash -LiteralPath $copy).Hash -ne (Get-FileHash -LiteralPath $backup.FullName).Hash) { throw 'Backup mismatch' }
 Write-Output $copy
 $start = New-Object System.Diagnostics.ProcessStartInfo
-$start.FileName = (Resolve-Path -LiteralPath '.\ILI_Workspace.exe').Path
+$start.FileName = (Resolve-Path -LiteralPath '.\PIP.exe').Path
 $start.WorkingDirectory = (Get-Location).Path
 $start.UseShellExecute = $false
 $start.EnvironmentVariables['LOCALAPPDATA'] = $profileRoot

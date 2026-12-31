@@ -2,7 +2,7 @@
 
 © 2026 Derick (Dong Han) · [@Derickhan1986](https://github.com/Derickhan1986)
 
-Manifest interface_version remains "1.0". Existing scalar plugins run unchanged. Start with [the AI guide](TOOL_DEVELOPMENT_GUIDE.md), [the JSON catalog](FIELD_CATALOG.json) or run `python -m sdk.export_dictionary` to build the workbook in sdk.
+Manifest interface_version remains "1.0". Existing scalar plugins run unchanged. Start with [the plugin development guide](TOOL_DEVELOPMENT_GUIDE.md), [the JSON catalog](FIELD_CATALOG.json) or run `python -m sdk.export_dictionary` to build the workbook in sdk.
 
 A Python plugin is a folder containing tool.json and the Python entry file. Copy either example in [Tool_Library](../Tool_Library), assign a unique ID and register the folder under Tools → Manage tools. Discovery reads manifests without running Python. Enabling a tool trusts its code and interpreter with the current Windows account. The SDK is an API boundary, not an OS sandbox.
 
