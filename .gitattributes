@@ -1,1 +1,2 @@
 downloads/Pipeline-Integrity-Platform-1.0.2-windows-x64.zip filter=lfs diff=lfs merge=lfs -text
+downloads/Pipeline-Integrity-Platform-M8-Database-windows-x64.zip filter=lfs diff=lfs merge=lfs -text
