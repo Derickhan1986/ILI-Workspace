@@ -6,7 +6,7 @@ This guide walks through a plugin that reads dent lengths, sorts the records and
 
 ## Choose a Python environment
 
-Both example plugins run offline in the portable Windows edition. When you omit `python` from `tool.json`, PIP uses the bundled `runtime/python.exe`. Copy an [example](../Tool_Library) to a writable folder outside the application directory and give it a unique `tool_id`. Leave the bundled runtime and its dependencies unchanged.
+Both example plugins run offline in the portable Windows edition. When you omit `python` from `tool.json`, Pipeline Integrity Platform uses the bundled `runtime/python.exe`. Copy an [example](../Tool_Library) to a writable folder outside the application directory and give it a unique `tool_id`. Leave the bundled runtime and its dependencies unchanged.
 
 If the plugin requires extra packages, use your own Python installation. For example, open PowerShell in the plugin folder and run these commands to create a virtual environment with pandas.
 
@@ -15,7 +15,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install pandas
 ```
 
-Add `"python": ".venv/Scripts/python.exe"` to `tool.json` or specify the absolute path to an existing interpreter. PIP displays the resolved path and reports an error if the interpreter is missing. The host supplies the SDK to both environments.
+Add `"python": ".venv/Scripts/python.exe"` to `tool.json` or specify the absolute path to an existing interpreter. Pipeline Integrity Platform displays the resolved path and reports an error if the interpreter is missing. The host supplies the SDK to both environments.
 
 ## 1. Define the targets and results
 

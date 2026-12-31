@@ -1,5 +1,4 @@
-PIP and ILI Tool SDK
-Pipeline Integrity Platform
+Pipeline Integrity Platform and ILI Tool SDK
 
 Designed and developed by Derick (Dong Han)
 GitHub  @Derickhan1986

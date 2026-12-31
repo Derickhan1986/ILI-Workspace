@@ -1,14 +1,14 @@
-# PIP · Pipeline Integrity Platform
+# Pipeline Integrity Platform
 
-PIP brings pipeline in-line inspection (ILI) data into one Windows desktop workspace. Organize pipelines and inspections, map Excel or CSV fields, trace records to their source rows and explore inspection results in linked tables and views.
+Pipeline Integrity Platform brings pipeline in-line inspection (ILI) data into one Windows desktop workspace. Organize pipelines and inspections, map Excel or CSV fields, trace records to their source rows and explore inspection results in linked tables and views.
 
-**[Download Windows x64 ZIP · v1.0.1](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.1/PIP-1.0.1-windows-x64.zip)** · [Release notes](https://github.com/Derickhan1986/ILI-Workspace/releases/tag/v1.0.1) · [User guide](V1_Guide.md) · [Plugin SDK](sdk/SDK.md)
+**[Download Windows x64 ZIP · v1.0.2](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.2/Pipeline-Integrity-Platform-1.0.2-windows-x64.zip)** · [Release notes](https://github.com/Derickhan1986/ILI-Workspace/releases/tag/v1.0.2) · [User guide](V1_Guide.md) · [Plugin SDK](sdk/SDK.md)
 
 ## Inspection workspace
 
 The fictional Cedar Creek inspection contains 38 features along a 720 m pipeline. Select dent **D-117** at 309.03 m to see its clock position and dimensions alongside the strain and elevation profiles.
 
-![PIP showing dent D-117 in the inspection table, pipe cross-section and strain plots](docs/main.png)
+![Pipeline Integrity Platform showing dent D-117 in the inspection table, pipe cross-section and strain plots](docs/main.png)
 
 ## Plan View
 
@@ -18,16 +18,16 @@ Follow the same dent along the IMU centerline. The labels identify dents, cracks
 
 ## Get started
 
-1. [Download PIP-1.0.1-windows-x64.zip](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.1/PIP-1.0.1-windows-x64.zip) and choose **Extract All** in Windows Explorer. Use a short, writable local path.
-2. Open the extracted **PIP** folder and double-click **`PIP.exe`**. Keep the entire folder together. No installer or separate Python installation is required.
+1. [Download Pipeline-Integrity-Platform-1.0.2-windows-x64.zip](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.2/Pipeline-Integrity-Platform-1.0.2-windows-x64.zip) and choose **Extract All** in Windows Explorer. Use a short, writable local path.
+2. Open the extracted **Pipeline Integrity Platform** folder and double-click **`Pipeline Integrity Platform.exe`**. Keep the entire folder together. No installer or separate Python installation is required.
 3. Select **New pipeline**, add an inspection with **+ ILI**, then choose **Data → Import Data** to open a vendor report.
 
-GitHub's **Source code** downloads contain documentation, the SDK and examples only. The Windows executable is unsigned. You can check the ZIP against the [SHA-256 checksum](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.1/PIP-1.0.1-windows-x64.zip.sha256) with `Get-FileHash .\PIP-1.0.1-windows-x64.zip -Algorithm SHA256` in PowerShell.
+GitHub's **Source code** downloads contain documentation, the SDK and examples only. The Windows executable is unsigned. You can check the ZIP against the [SHA-256 checksum](https://github.com/Derickhan1986/ILI-Workspace/releases/download/v1.0.2/Pipeline-Integrity-Platform-1.0.2-windows-x64.zip.sha256) with `Get-FileHash .\Pipeline-Integrity-Platform-1.0.2-windows-x64.zip -Algorithm SHA256` in PowerShell.
 
 <details>
 <summary>Show the start screen</summary>
 
-![PIP project explorer with a new workspace](docs/workspace.png)
+![Pipeline Integrity Platform project explorer with a new workspace](docs/workspace.png)
 
 </details>
 
