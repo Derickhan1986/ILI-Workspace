@@ -1,0 +1,5110 @@
+{
+  "interface_version": "1.0",
+  "target_entities": {
+    "Features": [
+      "Deformation",
+      "Crack",
+      "Metal_Loss"
+    ],
+    "Joints": [
+      "Joint"
+    ],
+    "Bending Strain": [
+      "Continuous_Strain",
+      "Bending_Strain",
+      "GW_Strain"
+    ],
+    "Movement": [
+      "Pipeline_Movement"
+    ],
+    "Events": [
+      "Bend",
+      "Landmark",
+      "Context_Events"
+    ]
+  },
+  "feature_display_types": [
+    "Dent",
+    "Wrinkle",
+    "Lamination",
+    "Metal loss",
+    "Crack",
+    "Ovality",
+    "Mill anomaly",
+    "Cluster",
+    "Deformation"
+  ],
+  "target_fields": {
+    "Bend.ID_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Local row key. Keep vendor identifiers separate."
+    },
+    "Bend.Run_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Selected physical inspection."
+    },
+    "Bend.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source worksheet or data stream. Optional for a manual repair."
+    },
+    "Bend.Source_Row": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original row within the source worksheet."
+    },
+    "Bend.Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep signed report station. Interpret its role before calculating a center."
+    },
+    "Bend.Joint_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep the supplied label. Determine the span from the applicable weld convention."
+    },
+    "Bend.Feature_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep as text, including leading zeros. Labels can repeat."
+    },
+    "Bend.Angle": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Bend angle. Keep distinct from a clock position."
+    },
+    "Bend.Radius_D": {
+      "type": "REAL",
+      "unit": "D",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Bend.Direction": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Bend.Bend_Length": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Reported axial bend extent in metres."
+    },
+    "Bend.Bend_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Bend.Latitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Bend.Longitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Bend.Easting": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Bend.Northing": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Bend.Elevation": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Bend.Velocity": {
+      "type": "REAL",
+      "unit": "m/s",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Bend.Reported_US_GW": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Bend.Reported_US_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Bend.Reported_DS_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Bend.Item_Number": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Original report item number. Keep leading zeros."
+    },
+    "Bend.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Bend.Original_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Reported class on the Pipeline sheet. Route GW, bend, landmark and structure rows separately."
+    },
+    "Bend.Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Filter by normalized type. Retain the original wording separately."
+    },
+    "Bend.Joint_Ref": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Resolve to a Joint row only if unique. Keep the source label."
+    },
+    "Bend.Anchor": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Use source default unless the record states a different axial reference."
+    },
+    "Bending_Strain.ID_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Local row key. Keep vendor identifiers separate."
+    },
+    "Bending_Strain.Run_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Selected physical inspection."
+    },
+    "Bending_Strain.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source worksheet or data stream. Optional for a manual repair."
+    },
+    "Bending_Strain.Source_Row": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original row within the source worksheet."
+    },
+    "Bending_Strain.Peak": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Station of the resultant peak, not the interval midpoint."
+    },
+    "Bending_Strain.ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Bending_Strain.Peak_Strain": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Required to show a reported resultant peak. A lone component remains a component."
+    },
+    "Bending_Strain.Peak_H": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "H at the resultant peak. Keep separate from Max_H."
+    },
+    "Bending_Strain.Peak_V": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "V at the resultant peak. Keep separate from Max_V."
+    },
+    "Bending_Strain.Start": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Bending_Strain.End": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Bending_Strain.Length": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Reported event length in metres. Compare with End minus Start."
+    },
+    "Bending_Strain.Direction": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Bending_Strain.Orientation": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Reported strain clock. Confirm its physical meaning separately."
+    },
+    "Bending_Strain.Start_Ref_GW": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Reference weld for the start boundary."
+    },
+    "Bending_Strain.End_Ref_GW": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Reference weld for the end boundary."
+    },
+    "Bending_Strain.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Bending_Strain.Midpoint": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep reported midpoint independently of Peak."
+    },
+    "Bending_Strain.Mid_Lat": {
+      "type": "REAL",
+      "unit": null,
+      "description": "Mid Lat"
+    },
+    "Bending_Strain.Mid_Lon": {
+      "type": "REAL",
+      "unit": null,
+      "description": "Mid Lon"
+    },
+    "Bending_Strain.Mid_Elevation": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Mid Elevation"
+    },
+    "Bending_Strain.Velocity": {
+      "type": "REAL",
+      "unit": null,
+      "description": "Velocity"
+    },
+    "Bending_Strain.NWT": {
+      "type": "REAL",
+      "unit": null,
+      "description": "NWT"
+    },
+    "Bending_Strain.NWT_Basis": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "NWT Basis"
+    },
+    "Bending_Strain.MAOP": {
+      "type": "REAL",
+      "unit": null,
+      "description": "MAOP"
+    },
+    "Bending_Strain.Max_H": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Regional maximum, independent of H at the peak."
+    },
+    "Bending_Strain.Max_V": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Regional maximum, independent of V at the peak."
+    },
+    "Bending_Strain.Start_Ref_Station": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Only an actual reference weld station. Keep event boundary and offset separate."
+    },
+    "Bending_Strain.End_Ref_Station": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Only an actual reference weld station. Keep event boundary and offset separate."
+    },
+    "Context_Events.Feature_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep the supplied hazard or crossing type."
+    },
+    "Context_Events.Name": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Context_Events.ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Context_Events.Category": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Context_Events.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Context_Events.Start_m": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Beginning of the displayed interval."
+    },
+    "Context_Events.End_m": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "End of the displayed interval."
+    },
+    "Context_Events.Location_Status": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Show approximate, verified or unlocated. Preserve supplied coordinates."
+    },
+    "Continuous_Strain.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source key identifies the run, sheet and native series. Use a separate key per window."
+    },
+    "Continuous_Strain.Sample_Index": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original sample order within this source. Preserve repeated stations."
+    },
+    "Continuous_Strain.Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Original signed station in metres. Retain the native sample order."
+    },
+    "Continuous_Strain.H": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Conditional on the measurement or location method. See the table rules."
+    },
+    "Continuous_Strain.V": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Conditional on the measurement or location method. See the table rules."
+    },
+    "Continuous_Strain.Total": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Reported magnitude. Keep the calculated H/V magnitude separate."
+    },
+    "Crack.ID_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Local row key. Keep vendor identifiers separate."
+    },
+    "Crack.Run_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Selected physical inspection."
+    },
+    "Crack.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source worksheet or data stream. Optional for a manual repair."
+    },
+    "Crack.Source_Row": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original row within the source worksheet."
+    },
+    "Crack.Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep signed report station. Interpret its role before calculating a center."
+    },
+    "Crack.Original_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep original wording and a separate normalized Type for filtering."
+    },
+    "Crack.Feature_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep as text, including leading zeros. Labels can repeat."
+    },
+    "Crack.Joint_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep the label as text. Link a span only when the match is unambiguous."
+    },
+    "Crack.Center_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Reported position. Use the confirmed clock role for the correct center, start or other point."
+    },
+    "Crack.Length": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Axial extent of the box, including circumferential cracks."
+    },
+    "Crack.Width": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Circumferential width. A missing width must stay blank."
+    },
+    "Crack.Depth_Pct": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Keep the reported percentage independently of depth in mm."
+    },
+    "Crack.Depth_mm": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Keep the reported value even when a percentage also exists."
+    },
+    "Crack.Depth_Basis": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Use the applicable source setting unless an explicit row basis is supplied."
+    },
+    "Crack.Surface": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Crack.Orientation_Angle": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Crack axis angle. This is independent of clock position."
+    },
+    "Crack.Group_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Crack.Orientation": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Axial, circumferential or other reported crack direction."
+    },
+    "Crack.Deepest_Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Crack.Deepest_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Crack.Start_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Circumferential start. Keep the reported direction through 12 o’clock."
+    },
+    "Crack.End_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Circumferential end. Do not swap boundaries just to sort angles."
+    },
+    "Crack.Local_WT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Local measurement for this indication. Keep separate from nominal WT."
+    },
+    "Crack.Remaining_WT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Reported remaining wall at the indication."
+    },
+    "Crack.On_Bend_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Retain explicit Yes, No and unknown. Geometric overlap is a separate filter."
+    },
+    "Crack.On_Bend": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Crack.GW_Association_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Crack.GW_Association": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Crack.SW_Association_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Crack.SW_Association": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Crack.With_Dent_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Crack.With_Dent": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Crack.With_ML_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Crack.With_ML": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Crack.With_Crack_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Crack.With_Crack": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Crack.With_Gouge_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Crack.With_Gouge": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Crack.Under_Sleeve_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "An observation alone cannot establish the repair target."
+    },
+    "Crack.Under_Sleeve": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Crack.Latitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Crack.Longitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Crack.Easting": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Crack.Northing": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Crack.Elevation": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Crack.Velocity": {
+      "type": "REAL",
+      "unit": "m/s",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Crack.Reported_US_GW": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Crack.Reported_US_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Crack.Reported_DS_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Crack.Profile_Reference": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Retain the supplied file or profile reference."
+    },
+    "Crack.Item_Number": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Original report item number. Keep leading zeros."
+    },
+    "Crack.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Crack.Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Filter by normalized type. Retain the original wording separately."
+    },
+    "Crack.Joint_Ref": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Resolve to a Joint row only if unique. Keep the source label."
+    },
+    "Crack.Anchor": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Use source default unless the record states a different axial reference."
+    },
+    "Crack.Position_Role": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Identify what a general clock column describes before drawing a box."
+    },
+    "Crack.Location": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep pipebody or weld location when present."
+    },
+    "Crack.Depth_Status": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Depth Status"
+    },
+    "Deformation.ID_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Local row key. Keep vendor identifiers separate."
+    },
+    "Deformation.Run_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Selected physical inspection."
+    },
+    "Deformation.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source worksheet or data stream. Optional for a manual repair."
+    },
+    "Deformation.Source_Row": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original row within the source worksheet."
+    },
+    "Deformation.Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep signed report station. Interpret its role before calculating a center."
+    },
+    "Deformation.Original_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep original wording and a separate normalized Type for filtering."
+    },
+    "Deformation.Feature_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep as text, including leading zeros. Labels can repeat."
+    },
+    "Deformation.Joint_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep the label as text. Link a span only when the match is unambiguous."
+    },
+    "Deformation.Center_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Reported position. Use the confirmed clock role for the correct center, start or other point."
+    },
+    "Deformation.Deepest_Position": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Deepest Position"
+    },
+    "Deformation.Length": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Axial extent of the box, including circumferential cracks."
+    },
+    "Deformation.Width": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Circumferential width. A missing width must stay blank."
+    },
+    "Deformation.Depth_Pct": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Keep the reported percentage independently of depth in mm."
+    },
+    "Deformation.Depth_mm": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Keep the reported value even when a percentage also exists."
+    },
+    "Deformation.Depth_Basis": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Use the applicable source setting unless an explicit row basis is supplied."
+    },
+    "Deformation.Apex_Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Absolute station of the reported apex, independent of the center."
+    },
+    "Deformation.Apex_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Apex clock only. Do not substitute the center clock."
+    },
+    "Deformation.Reported_Dent_Strain": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Keep separate from pipe bending strain."
+    },
+    "Deformation.Wrinkle_Height": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Deformation.Ovality_Pct": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Deformation.Multiple_Apex_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "One reported apex plus this flag. No extra apex records."
+    },
+    "Deformation.Multiple_Apex": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.Off_Axis_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Deformation.Off_Axis": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.Dent_in_Proximity_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Deformation.Dent_in_Proximity": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.Start_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Circumferential start. Keep the reported direction through 12 o’clock."
+    },
+    "Deformation.End_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Circumferential end. Do not swap boundaries just to sort angles."
+    },
+    "Deformation.Surface": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Deformation.Local_WT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Local measurement for this indication. Keep separate from nominal WT."
+    },
+    "Deformation.Remaining_WT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Reported remaining wall at the indication."
+    },
+    "Deformation.On_Bend_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Retain explicit Yes, No and unknown. Geometric overlap is a separate filter."
+    },
+    "Deformation.On_Bend": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.GW_Association_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Deformation.GW_Association": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.SW_Association_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Deformation.SW_Association": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.With_Dent_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Deformation.With_Dent": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.With_ML_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Deformation.With_ML": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.With_Crack_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Deformation.With_Crack": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.With_Gouge_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Deformation.With_Gouge": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.Under_Sleeve_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "An observation alone cannot establish the repair target."
+    },
+    "Deformation.Under_Sleeve": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.Latitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Deformation.Longitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Deformation.Easting": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Deformation.Northing": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Deformation.Elevation": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Deformation.Velocity": {
+      "type": "REAL",
+      "unit": "m/s",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Deformation.Reported_US_GW": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Deformation.Reported_US_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Deformation.Reported_DS_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Deformation.Profile_Reference": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Retain the supplied file or profile reference."
+    },
+    "Deformation.Item_Number": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Original report item number. Keep leading zeros."
+    },
+    "Deformation.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Deformation.Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Filter by normalized type. Retain the original wording separately."
+    },
+    "Deformation.Joint_Ref": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Resolve to a Joint row only if unique. Keep the source label."
+    },
+    "Deformation.Anchor": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Use source default unless the record states a different axial reference."
+    },
+    "Deformation.Position_Role": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Identify what a general clock column describes before drawing a box."
+    },
+    "Deformation.Location": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep pipebody or weld location when present."
+    },
+    "Deformation.Multiple_Dents_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep a separately reported or reviewed flag. Blank remains unknown."
+    },
+    "Deformation.Multiple_Dents": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.With_Ovality_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep a separately reported or reviewed flag. Blank remains unknown."
+    },
+    "Deformation.With_Ovality": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Deformation.Depth_Status": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Depth Status"
+    },
+    "GW_Strain.ID_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Local row key. Keep vendor identifiers separate."
+    },
+    "GW_Strain.Run_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Selected physical inspection."
+    },
+    "GW_Strain.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source worksheet or data stream. Optional for a manual repair."
+    },
+    "GW_Strain.Source_Row": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original row within the source worksheet."
+    },
+    "GW_Strain.GW_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "The manual sheet requires this. Allow a verified weld station as an alternative."
+    },
+    "GW_Strain.ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Source event label when supplied. GW_ID identifies the weld."
+    },
+    "GW_Strain.GW_Strain": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Conditional on the measurement or location method. See the table rules."
+    },
+    "GW_Strain.GW_H": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Conditional on the measurement or location method. See the table rules."
+    },
+    "GW_Strain.GW_V": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Conditional on the measurement or location method. See the table rules."
+    },
+    "GW_Strain.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "GW_Strain.GW_Distance_m": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Actual weld station for distance-only reports. Existing manual sheet requires GW_ID."
+    },
+    "GW_Strain.Orientation": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Read only a direction tied to the assessed weld."
+    },
+    "IMU.Sample_Index": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original sample order within this source. Preserve repeated stations."
+    },
+    "IMU.Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Original signed station in metres. Retain the native sample order."
+    },
+    "IMU.Elevation": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "IMU.Latitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "IMU.Longitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "IMU.Easting": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "IMU.Northing": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "IMU.Pitch": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "IMU.Roll": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "IMU.Heading": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "IMU.Velocity": {
+      "type": "REAL",
+      "unit": "m/s",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Joint.ID_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Local row key. Keep vendor identifiers separate."
+    },
+    "Joint.Run_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Selected physical inspection."
+    },
+    "Joint.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source worksheet or data stream. Optional for a manual repair."
+    },
+    "Joint.Source_Row": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original row within the source worksheet."
+    },
+    "Joint.Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep signed report station. Interpret its role before calculating a center."
+    },
+    "Joint.Joint_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep the supplied label. Determine the span from the applicable weld convention."
+    },
+    "Joint.Feature_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep as text, including leading zeros. Labels can repeat."
+    },
+    "Joint.OD": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Conditional on the measurement or location method. See the table rules."
+    },
+    "Joint.NWT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Conditional on the measurement or location method. See the table rules."
+    },
+    "Joint.Seam_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep the raw label. Distinguish seam geometry from ERW or another manufacturing process."
+    },
+    "Joint.Seam_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Single reported seam clock. Do not copy it into both end clocks."
+    },
+    "Joint.Reported_Length": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Reported joint length. Compare against adjacent weld stations."
+    },
+    "Joint.Estimated_WT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.Actual_WT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.Steel_Grade": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.SMYS": {
+      "type": "REAL",
+      "unit": "MPa",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.SMTS": {
+      "type": "REAL",
+      "unit": "MPa",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.UTS": {
+      "type": "REAL",
+      "unit": "MPa",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.Seam_Clock_Start": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Seam at the start of this joint."
+    },
+    "Joint.Seam_Clock_End": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Seam at the end of this joint."
+    },
+    "Joint.Manufacturing_Process": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.MOP": {
+      "type": "REAL",
+      "unit": "MPa",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.MAOP": {
+      "type": "REAL",
+      "unit": "MPa",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.Manufacture_Year": {
+      "type": "INTEGER",
+      "unit": "year",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.Installation_Year": {
+      "type": "INTEGER",
+      "unit": "year",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.Latitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Joint.Longitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Joint.Easting": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Joint.Northing": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Joint.Elevation": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Joint.Velocity": {
+      "type": "REAL",
+      "unit": "m/s",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Joint.Reported_US_GW": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Joint.Reported_US_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Joint.Reported_DS_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Joint.Item_Number": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Original report item number. Keep leading zeros."
+    },
+    "Joint.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Joint.Original_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Reported class on the Pipeline sheet. Route GW, bend, landmark and structure rows separately."
+    },
+    "Joint.Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Filter by normalized type. Retain the original wording separately."
+    },
+    "Joint.Reported_Joint_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Retain if the GW identifier supplies a different effective joint label."
+    },
+    "Joint.Joint_ID_Source": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Identify the selected matching convention."
+    },
+    "Joint.WT_Change": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "A compound GW record can also describe a thickness transition."
+    },
+    "Joint.End_Condition": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Mark a confirmed break or open end. Never fabricate the next GW."
+    },
+    "Landmark.ID_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Local row key. Keep vendor identifiers separate."
+    },
+    "Landmark.Run_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Selected physical inspection."
+    },
+    "Landmark.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source worksheet or data stream. Optional for a manual repair."
+    },
+    "Landmark.Source_Row": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original row within the source worksheet."
+    },
+    "Landmark.Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep signed report station. Interpret its role before calculating a center."
+    },
+    "Landmark.Joint_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep the supplied label. Determine the span from the applicable weld convention."
+    },
+    "Landmark.Feature_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep as text, including leading zeros. Labels can repeat."
+    },
+    "Landmark.Name": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Landmark.Coating": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Landmark.Condition": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Landmark.Center_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Reported position. Use the confirmed clock role for the correct center, start or other point."
+    },
+    "Landmark.Start_Position": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Start Position"
+    },
+    "Landmark.End_Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Landmark.Landmark_Length": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Landmark.Latitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Landmark.Longitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Landmark.Easting": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Landmark.Northing": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Landmark.Elevation": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Landmark.Velocity": {
+      "type": "REAL",
+      "unit": "m/s",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Landmark.Reported_US_GW": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Landmark.Reported_US_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Landmark.Reported_DS_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Landmark.Item_Number": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Original report item number. Keep leading zeros."
+    },
+    "Landmark.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Landmark.Original_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Reported class on the Pipeline sheet. Route GW, bend, landmark and structure rows separately."
+    },
+    "Landmark.Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Filter by normalized type. Retain the original wording separately."
+    },
+    "Landmark.Joint_Ref": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Resolve to a Joint row only if unique. Keep the source label."
+    },
+    "Landmark.Anchor": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Use source default unless the record states a different axial reference."
+    },
+    "Metal_Loss.ID_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Local row key. Keep vendor identifiers separate."
+    },
+    "Metal_Loss.Run_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Selected physical inspection."
+    },
+    "Metal_Loss.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source worksheet or data stream. Optional for a manual repair."
+    },
+    "Metal_Loss.Source_Row": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original row within the source worksheet."
+    },
+    "Metal_Loss.Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep signed report station. Interpret its role before calculating a center."
+    },
+    "Metal_Loss.Original_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep original wording and a separate normalized Type for filtering."
+    },
+    "Metal_Loss.Feature_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep as text, including leading zeros. Labels can repeat."
+    },
+    "Metal_Loss.Joint_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep the label as text. Link a span only when the match is unambiguous."
+    },
+    "Metal_Loss.Center_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Reported position. Use the confirmed clock role for the correct center, start or other point."
+    },
+    "Metal_Loss.Length": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Axial extent of the box, including circumferential cracks."
+    },
+    "Metal_Loss.Width": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Circumferential width. A missing width must stay blank."
+    },
+    "Metal_Loss.Depth_Pct": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Keep the reported percentage independently of depth in mm."
+    },
+    "Metal_Loss.Depth_mm": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Keep the reported value even when a percentage also exists."
+    },
+    "Metal_Loss.Depth_Basis": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Use the applicable source setting unless an explicit row basis is supplied."
+    },
+    "Metal_Loss.Record_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Individual or Cluster. Never merge on distance alone."
+    },
+    "Metal_Loss.Cluster_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Preserve original code. Match inside one run, report scope and method."
+    },
+    "Metal_Loss.Morphology": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Metal_Loss.Category": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Metal_Loss.Cluster_Method": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Metal_Loss.Surface": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Metal_Loss.Deepest_Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Metal_Loss.Deepest_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Metal_Loss.Start_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Circumferential start. Keep the reported direction through 12 o’clock."
+    },
+    "Metal_Loss.End_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Circumferential end. Do not swap boundaries just to sort angles."
+    },
+    "Metal_Loss.Local_WT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Local measurement for this indication. Keep separate from nominal WT."
+    },
+    "Metal_Loss.Remaining_WT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Reported remaining wall at the indication."
+    },
+    "Metal_Loss.On_Bend_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Retain explicit Yes, No and unknown. Geometric overlap is a separate filter."
+    },
+    "Metal_Loss.On_Bend": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Metal_Loss.GW_Association_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Metal_Loss.GW_Association": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Metal_Loss.SW_Association_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Metal_Loss.SW_Association": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Metal_Loss.With_Dent_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Metal_Loss.With_Dent": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Metal_Loss.With_ML_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Metal_Loss.With_ML": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Metal_Loss.With_Crack_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Metal_Loss.With_Crack": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Metal_Loss.With_Gouge_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+    },
+    "Metal_Loss.With_Gouge": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Metal_Loss.Under_Sleeve_Raw": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "An observation alone cannot establish the repair target."
+    },
+    "Metal_Loss.Under_Sleeve": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Explicit yes or no. Other values are null."
+    },
+    "Metal_Loss.Latitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Metal_Loss.Longitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Metal_Loss.Easting": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Metal_Loss.Northing": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Metal_Loss.Elevation": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Metal_Loss.Velocity": {
+      "type": "REAL",
+      "unit": "m/s",
+      "description": "Keep native measurements with source coordinate and unit settings."
+    },
+    "Metal_Loss.Reported_US_GW": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Metal_Loss.Reported_US_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Metal_Loss.Reported_DS_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets."
+    },
+    "Metal_Loss.Profile_Reference": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Retain the supplied file or profile reference."
+    },
+    "Metal_Loss.Item_Number": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Original report item number. Keep leading zeros."
+    },
+    "Metal_Loss.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Metal_Loss.Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Filter by normalized type. Retain the original wording separately."
+    },
+    "Metal_Loss.Joint_Ref": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Resolve to a Joint row only if unique. Keep the source label."
+    },
+    "Metal_Loss.Anchor": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Use source default unless the record states a different axial reference."
+    },
+    "Metal_Loss.Position_Role": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Identify what a general clock column describes before drawing a box."
+    },
+    "Metal_Loss.Location": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep pipebody or weld location when present."
+    },
+    "Metal_Loss.Parent_Ref": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Link one verified local cluster parent. Preserve original cluster label."
+    },
+    "Metal_Loss.Depth_Status": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Depth Status"
+    },
+    "Pipeline_Movement.ID_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Local row key. Keep vendor identifiers separate."
+    },
+    "Pipeline_Movement.Run_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Selected physical inspection."
+    },
+    "Pipeline_Movement.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source worksheet or data stream. Optional for a manual repair."
+    },
+    "Pipeline_Movement.Source_Row": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original row within the source worksheet."
+    },
+    "Pipeline_Movement.ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Pipeline_Movement.Movement": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep measured metres or a bound with its qualifier. Current manual validation rejects a limit."
+    },
+    "Pipeline_Movement.Movement_Peak": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Station of peak movement, independent of the change peak."
+    },
+    "Pipeline_Movement.Start": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Conditional on the measurement or location method. See the table rules."
+    },
+    "Pipeline_Movement.End": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Conditional on the measurement or location method. See the table rules."
+    },
+    "Pipeline_Movement.Movement_H": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Pipeline_Movement.Movement_V": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Pipeline_Movement.Change": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Strain change in percentage points. Keep separate from a BSTR magnitude."
+    },
+    "Pipeline_Movement.Change_Station": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Station of peak strain change. Leave blank when unknown."
+    },
+    "Pipeline_Movement.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty."
+    },
+    "Pipeline_Movement.Change_H": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Change at its own peak. Preserve the independent orientation convention."
+    },
+    "Pipeline_Movement.Change_V": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Change at its own peak. Preserve the independent orientation convention."
+    },
+    "Pipeline_Movement.Change_Clock": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Change at its own peak. Preserve the independent orientation convention."
+    },
+    "Pipeline_Movement.Movement_Qualifier": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep LT for < 0.20 m. Exclude bounds from measured-value averages."
+    },
+    "Pipeline_Movement.Movement_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Retain “Possible” when reported. Do not turn it into confirmed movement."
+    },
+    "Pipeline_Movement.BSTR_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Only from an explicit report reference. Never match by suffix alone."
+    },
+    "Pipeline_Movement.Movement_Original": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Movement Original"
+    },
+    "Feature.Anchor": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Use source default unless the record states a different axial reference.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Apex_Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Absolute station of the reported apex, independent of the center.",
+      "sources": "Deformation"
+    },
+    "Feature.Apex_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Apex clock only. Do not substitute the center clock.",
+      "sources": "Deformation"
+    },
+    "Feature.Category": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty.",
+      "sources": "Metal_Loss"
+    },
+    "Feature.Center_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Reported position. Use the confirmed clock role for the correct center, start or other point.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Cluster_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Preserve original code. Match inside one run, report scope and method.",
+      "sources": "Metal_Loss"
+    },
+    "Feature.Cluster_Method": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty.",
+      "sources": "Metal_Loss"
+    },
+    "Feature.Comment": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Deepest_Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep if supplied. Leave missing values empty.",
+      "sources": "Crack, Metal_Loss"
+    },
+    "Feature.Deepest_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Keep if supplied. Leave missing values empty.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Dent_in_Proximity_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Deformation"
+    },
+    "Feature.Dent_in_Proximity": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Deformation"
+    },
+    "Feature.Depth_Basis": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Use the applicable source setting unless an explicit row basis is supplied.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Depth_Pct": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Keep the reported percentage independently of depth in mm.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Depth_Status": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Depth Status",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Depth_mm": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Keep the reported value even when a percentage also exists.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Distance": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep signed report station. Interpret its role before calculating a center.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Easting": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Elevation": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.End_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Circumferential end. Do not swap boundaries just to sort angles.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Feature_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep as text, including leading zeros. Labels can repeat.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.GW_Association_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.GW_Association": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Group_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty.",
+      "sources": "Crack"
+    },
+    "Feature.ID_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Local row key. Keep vendor identifiers separate.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Item_Number": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Original report item number. Keep leading zeros.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Joint_ID": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep the label as text. Link a span only when the match is unambiguous.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Joint_Ref": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Resolve to a Joint row only if unique. Keep the source label.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Latitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Length": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Axial extent of the box, including circumferential cracks.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Local_WT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Local measurement for this indication. Keep separate from nominal WT.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Location": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep pipebody or weld location when present.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Longitude": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Keep native measurements with source coordinate and unit settings.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Morphology": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty.",
+      "sources": "Metal_Loss"
+    },
+    "Feature.Multiple_Apex_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Deformation"
+    },
+    "Feature.Multiple_Apex": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Deformation"
+    },
+    "Feature.Multiple_Dents_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Deformation"
+    },
+    "Feature.Multiple_Dents": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Deformation"
+    },
+    "Feature.Northing": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Keep native measurements with source coordinate and unit settings.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Off_Axis_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Deformation"
+    },
+    "Feature.Off_Axis": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Deformation"
+    },
+    "Feature.On_Bend_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.On_Bend": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Orientation": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Axial, circumferential or other reported crack direction.",
+      "sources": "Crack"
+    },
+    "Feature.Orientation_Angle": {
+      "type": "REAL",
+      "unit": "deg",
+      "description": "Crack axis angle. This is independent of clock position.",
+      "sources": "Crack"
+    },
+    "Feature.Original_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep original wording and a separate normalized Type for filtering.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Ovality_Pct": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Keep if supplied. Leave missing values empty.",
+      "sources": "Deformation"
+    },
+    "Feature.Parent_Ref": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Link one verified local cluster parent. Preserve original cluster label.",
+      "sources": "Metal_Loss"
+    },
+    "Feature.Position_Role": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Identify what a general clock column describes before drawing a box.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Profile_Reference": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Retain the supplied file or profile reference.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Record_Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Individual or Cluster. Never merge on distance alone.",
+      "sources": "Metal_Loss"
+    },
+    "Feature.Remaining_WT": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Reported remaining wall at the indication.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Reported_DS_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Reported_Dent_Strain": {
+      "type": "REAL",
+      "unit": "%",
+      "description": "Keep separate from pipe bending strain.",
+      "sources": "Deformation"
+    },
+    "Feature.Reported_US_GW": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Preserve source reference separately from computed offsets.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Reported_US_GW_Offset": {
+      "type": "REAL",
+      "unit": "m",
+      "description": "Preserve source reference separately from computed offsets.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Run_Key": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Selected physical inspection.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.SW_Association_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.SW_Association": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Source_ID": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Source worksheet or data stream. Optional for a manual repair.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Source_Row": {
+      "type": "INTEGER",
+      "unit": null,
+      "description": "Original row within the source worksheet.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Start_Position": {
+      "type": "TEXT",
+      "unit": "clock / deg",
+      "description": "Circumferential start. Keep the reported direction through 12 o’clock.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Surface": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Keep if supplied. Leave missing values empty.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Type": {
+      "type": "TEXT",
+      "unit": null,
+      "description": "Filter by normalized type. Retain the original wording separately.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Under_Sleeve_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Under_Sleeve": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Velocity": {
+      "type": "REAL",
+      "unit": "m/s",
+      "description": "Keep native measurements with source coordinate and unit settings.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.Width": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Circumferential width. A missing width must stay blank.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.With_Crack_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.With_Crack": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.With_Dent_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.With_Dent": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.With_Gouge_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.With_Gouge": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.With_ML_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.With_ML": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Crack, Deformation, Metal_Loss"
+    },
+    "Feature.With_Ovality_Raw": {
+      "type": "Text",
+      "unit": null,
+      "description": "Original text, including Possible.",
+      "sources": "Deformation"
+    },
+    "Feature.With_Ovality": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True or False for explicit values. Unknown and ambiguous inputs return None.",
+      "sources": "Deformation"
+    },
+    "Feature.Wrinkle_Height": {
+      "type": "REAL",
+      "unit": "mm",
+      "description": "Keep if supplied. Leave missing values empty.",
+      "sources": "Deformation"
+    },
+    "Feature.Display_Type": {
+      "type": "Text",
+      "unit": null,
+      "description": "Type used by the list and tool eligibility.",
+      "sources": "Plot"
+    },
+    "Feature.Source": {
+      "type": "Text",
+      "unit": null,
+      "description": "Worksheet label.",
+      "sources": "Source"
+    },
+    "Geometry.Station": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Station is the plotted location. Centre and limits require a usable anchor and sufficient dimensions."
+    },
+    "Geometry.Center": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Station is the plotted location. Centre and limits require a usable anchor and sufficient dimensions."
+    },
+    "Geometry.Start": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Station is the plotted location. Centre and limits require a usable anchor and sufficient dimensions."
+    },
+    "Geometry.End": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Station is the plotted location. Centre and limits require a usable anchor and sufficient dimensions."
+    },
+    "Geometry.Clock_Basis": {
+      "type": "Text",
+      "unit": null,
+      "description": "Reported position role used for drawing."
+    },
+    "Geometry.Clock": {
+      "type": "Clock",
+      "unit": "HH:MM",
+      "description": "Normalised position using the source convention."
+    },
+    "Geometry.Start_Clock": {
+      "type": "Clock",
+      "unit": "HH:MM",
+      "description": "Normalised position using the source convention."
+    },
+    "Geometry.Center_Clock": {
+      "type": "Clock",
+      "unit": "HH:MM",
+      "description": "Normalised position using the source convention."
+    },
+    "Geometry.Deepest_Clock": {
+      "type": "Clock",
+      "unit": "HH:MM",
+      "description": "Normalised position using the source convention."
+    },
+    "Geometry.Apex_Clock": {
+      "type": "Clock",
+      "unit": "HH:MM",
+      "description": "Normalised position using the source convention."
+    },
+    "Geometry.End_Clock": {
+      "type": "Clock",
+      "unit": "HH:MM",
+      "description": "Normalised position using the source convention."
+    },
+    "Geometry.Clock_Deg": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Circumferential span requires a valid box. Clock_Deg is the plotted angle."
+    },
+    "Geometry.Circumferential_Span": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Circumferential span requires a valid box. Clock_Deg is the plotted angle."
+    },
+    "Geometry.Start_Deg": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Circumferential span requires a valid box. Clock_Deg is the plotted angle."
+    },
+    "Geometry.Center_Deg": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Circumferential span requires a valid box. Clock_Deg is the plotted angle."
+    },
+    "Geometry.Deepest_Deg": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Circumferential span requires a valid box. Clock_Deg is the plotted angle."
+    },
+    "Geometry.Apex_Deg": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Circumferential span requires a valid box. Clock_Deg is the plotted angle."
+    },
+    "Geometry.End_Deg": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Circumferential span requires a valid box. Clock_Deg is the plotted angle."
+    },
+    "GW.Nearest_ID": {
+      "type": "Text",
+      "unit": null,
+      "description": "Weld labels from the displayed framework."
+    },
+    "GW.Upstream_ID": {
+      "type": "Text",
+      "unit": null,
+      "description": "Weld labels from the displayed framework."
+    },
+    "GW.Downstream_ID": {
+      "type": "Text",
+      "unit": null,
+      "description": "Weld labels from the displayed framework."
+    },
+    "GW.Nearest_Distance": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Absolute distance from the plotted station."
+    },
+    "GW.Upstream_Distance": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Absolute distance from the plotted station."
+    },
+    "GW.Downstream_Distance": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Absolute distance from the plotted station."
+    },
+    "GW.Edge_Gap": {
+      "type": "Number",
+      "unit": "mm",
+      "description": "Nonnegative axial gap to the nearest weld."
+    },
+    "Seam.Clock": {
+      "type": "Clock",
+      "unit": "HH:MM",
+      "description": "Plotted seam position."
+    },
+    "Seam.Clock_Deg": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Displayed angle and shortest angular gap."
+    },
+    "Seam.Angular_Gap": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Displayed angle and shortest angular gap."
+    },
+    "Seam.Arc_Gap": {
+      "type": "Number",
+      "unit": "mm",
+      "description": "Shortest surface arc using joint OD."
+    },
+    "Joint.Start": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Interval between consecutive GW stations. Stored Reported_Length is separate."
+    },
+    "Joint.End": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Interval between consecutive GW stations. Stored Reported_Length is separate."
+    },
+    "Joint.Length": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Interval between consecutive GW stations. Stored Reported_Length is separate."
+    },
+    "Joint.Seam_Clock": {
+      "type": "Text",
+      "unit": null,
+      "description": "From the joint framework."
+    },
+    "Joint.Seam_Classification": {
+      "type": "Text",
+      "unit": null,
+      "description": "From the joint framework."
+    },
+    "Joint.Downstream_GW": {
+      "type": "Text",
+      "unit": null,
+      "description": "From the joint framework."
+    },
+    "Repair.In_Range": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Local ILI only. Range uses centre, target uses explicit reference."
+    },
+    "Repair.Is_Target": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Local ILI only. Range uses centre, target uses explicit reference."
+    },
+    "Bending_Strain.Event_Link": {
+      "type": "Text",
+      "unit": null,
+      "description": "Display link status between strain and movement records. Available on targets, not on raw tables."
+    },
+    "Pipeline_Movement.Event_Link": {
+      "type": "Text",
+      "unit": null,
+      "description": "Display link status between strain and movement records. Available on targets, not on raw tables."
+    },
+    "Strain.Horizontal_Sign": {
+      "type": "Number",
+      "unit": "±1",
+      "description": "Current configured component multipliers."
+    },
+    "Strain.Vertical_Sign": {
+      "type": "Number",
+      "unit": "±1",
+      "description": "Current configured component multipliers."
+    },
+    "Strain.Direction_Confirmed": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "True only for confirmed source settings with matching display signs."
+    },
+    "Strain.H": {
+      "type": "Number",
+      "unit": "%",
+      "description": "Confirmed signed horizontal component in the downstream view. Positive toward the tensile axis."
+    },
+    "Strain.V": {
+      "type": "Number",
+      "unit": "%",
+      "description": "Confirmed signed vertical component in the downstream view. Positive toward the tensile axis."
+    },
+    "Strain.Reported_Total": {
+      "type": "Number",
+      "unit": "%",
+      "description": "At plotted station. H/V include configured signs. Threshold is a display setting."
+    },
+    "Strain.Direction_Threshold": {
+      "type": "Number",
+      "unit": "%",
+      "description": "Reserved. No numeric direction threshold is set in this version."
+    },
+    "Strain.Calculated_Total": {
+      "type": "Number",
+      "unit": "%",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Local": {
+      "type": "Number",
+      "unit": "%",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Local_Ratio": {
+      "type": "Number",
+      "unit": "ratio",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Max_Tension_Clock": {
+      "type": "Clock",
+      "unit": "HH:MM",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Max_Compression_Clock": {
+      "type": "Clock",
+      "unit": "HH:MM",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Angle_To_Tension": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Angle_To_Compression": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Tension_Axis_In_Box": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Compression_Axis_In_Box": {
+      "type": "Boolean",
+      "unit": null,
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Box_Max_Tension": {
+      "type": "Number",
+      "unit": "%",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Box_Min_Compression": {
+      "type": "Number",
+      "unit": "%",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Apex_Local": {
+      "type": "Number",
+      "unit": "%",
+      "description": "Requires reported apex station and circumferential position plus confirmed strain and viewing conventions."
+    },
+    "Strain.Seam_Clock": {
+      "type": "Clock",
+      "unit": "HH:MM",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Seam_Local": {
+      "type": "Number",
+      "unit": "%",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Seam_Angle": {
+      "type": "Number",
+      "unit": "deg",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Seam_Arc": {
+      "type": "Number",
+      "unit": "mm",
+      "description": "Workspace feature metric. Check direction status and settings before use."
+    },
+    "Strain.Direction_Status": {
+      "type": "Text",
+      "unit": null,
+      "description": "Confirmed, Assumed or Unknown. Omitted when the source is ambiguous or missing."
+    },
+    "Feature.Associations": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Feature.GW_Proximity": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Feature.SW_Proximity": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Feature.Depth_Review": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Deformation.Associations": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Deformation.GW_Proximity": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Deformation.SW_Proximity": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Deformation.Depth_Review": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Crack.Associations": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Crack.GW_Proximity": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Crack.SW_Proximity": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Crack.Depth_Review": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Metal_Loss.Associations": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Metal_Loss.GW_Proximity": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Metal_Loss.SW_Proximity": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Metal_Loss.Depth_Review": {
+      "type": "Text",
+      "unit": null,
+      "description": "Optional context from source settings or review flags."
+    },
+    "Context_Events.Length": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Displayed GIS attribute."
+    },
+    "Context_Events.Offset": {
+      "type": "Number",
+      "unit": "m",
+      "description": "Reserved. No reported offset in the v4 context table."
+    },
+    "Context_Events.Source": {
+      "type": "Text",
+      "unit": null,
+      "description": "Source worksheet label."
+    },
+    "Context_Events.Min_DoC": {
+      "type": "Text",
+      "unit": null,
+      "description": "Reserved. No reported cover depth in the v4 context table."
+    }
+  },
+  "tables": {
+    "Bend": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected physical inspection."
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source worksheet or data stream. Optional for a manual repair."
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original row within the source worksheet."
+      },
+      "Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep signed report station. Interpret its role before calculating a center."
+      },
+      "Joint_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the supplied label. Determine the span from the applicable weld convention."
+      },
+      "Feature_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep as text, including leading zeros. Labels can repeat."
+      },
+      "Angle": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Bend angle. Keep distinct from a clock position."
+      },
+      "Radius_D": {
+        "type": "REAL",
+        "unit": "D",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Direction": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Bend_Length": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Reported axial bend extent in metres."
+      },
+      "Bend_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Latitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Longitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Easting": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Northing": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Elevation": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Velocity": {
+        "type": "REAL",
+        "unit": "m/s",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Reported_US_GW": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_US_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_DS_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Item_Number": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Original report item number. Keep leading zeros."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Original_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Reported class on the Pipeline sheet. Route GW, bend, landmark and structure rows separately."
+      },
+      "Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Filter by normalized type. Retain the original wording separately."
+      },
+      "Joint_Ref": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Resolve to a Joint row only if unique. Keep the source label."
+      },
+      "Anchor": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Use source default unless the record states a different axial reference."
+      }
+    },
+    "Bending_Strain": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected physical inspection."
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source worksheet or data stream. Optional for a manual repair."
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original row within the source worksheet."
+      },
+      "Peak": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Station of the resultant peak, not the interval midpoint."
+      },
+      "ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Peak_Strain": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Required to show a reported resultant peak. A lone component remains a component."
+      },
+      "Peak_H": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "H at the resultant peak. Keep separate from Max_H."
+      },
+      "Peak_V": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "V at the resultant peak. Keep separate from Max_V."
+      },
+      "Start": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "End": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Length": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Reported event length in metres. Compare with End minus Start."
+      },
+      "Direction": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Orientation": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Reported strain clock. Confirm its physical meaning separately."
+      },
+      "Start_Ref_GW": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Reference weld for the start boundary."
+      },
+      "End_Ref_GW": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Reference weld for the end boundary."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Midpoint": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep reported midpoint independently of Peak."
+      },
+      "Mid_Lat": {
+        "type": "REAL",
+        "unit": null,
+        "description": "Mid Lat"
+      },
+      "Mid_Lon": {
+        "type": "REAL",
+        "unit": null,
+        "description": "Mid Lon"
+      },
+      "Mid_Elevation": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Mid Elevation"
+      },
+      "Velocity": {
+        "type": "REAL",
+        "unit": null,
+        "description": "Velocity"
+      },
+      "NWT": {
+        "type": "REAL",
+        "unit": null,
+        "description": "NWT"
+      },
+      "NWT_Basis": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "NWT Basis"
+      },
+      "MAOP": {
+        "type": "REAL",
+        "unit": null,
+        "description": "MAOP"
+      },
+      "Max_H": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Regional maximum, independent of H at the peak."
+      },
+      "Max_V": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Regional maximum, independent of V at the peak."
+      },
+      "Start_Ref_Station": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Only an actual reference weld station. Keep event boundary and offset separate."
+      },
+      "End_Ref_Station": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Only an actual reference weld station. Keep event boundary and offset separate."
+      }
+    },
+    "Context_Events": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Pipeline_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected pipeline."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Optional for pipeline-level inputs."
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source worksheet or data stream. Optional for a manual repair."
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original row within the source worksheet."
+      },
+      "Feature_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the supplied hazard or crossing type."
+      },
+      "Name": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Category": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep signed report station. Interpret its role before calculating a center."
+      },
+      "Latitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Longitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Start_Lat": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "Start_Lon": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "End_Lat": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "End_Lon": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Start_m": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Beginning of the displayed interval."
+      },
+      "End_m": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "End of the displayed interval."
+      },
+      "Location_Status": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Show approximate, verified or unlocated. Preserve supplied coordinates."
+      }
+    },
+    "Continuous_Strain": {
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source key identifies the run, sheet and native series. Use a separate key per window."
+      },
+      "Sample_Index": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original sample order within this source. Preserve repeated stations."
+      },
+      "Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Original signed station in metres. Retain the native sample order."
+      },
+      "H": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "V": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "Total": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Reported magnitude. Keep the calculated H/V magnitude separate."
+      },
+      "Sample_Flag": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Optional if a gap, invalid reading or unresolved duplicate needs a mark."
+      },
+      "Orientation": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Only if a measured orientation is provided. Preserve its convention."
+      }
+    },
+    "Crack": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected physical inspection."
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source worksheet or data stream. Optional for a manual repair."
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original row within the source worksheet."
+      },
+      "Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep signed report station. Interpret its role before calculating a center."
+      },
+      "Original_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep original wording and a separate normalized Type for filtering."
+      },
+      "Feature_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep as text, including leading zeros. Labels can repeat."
+      },
+      "Joint_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the label as text. Link a span only when the match is unambiguous."
+      },
+      "Center_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Reported position. Use the confirmed clock role for the correct center, start or other point."
+      },
+      "Length": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Axial extent of the box, including circumferential cracks."
+      },
+      "Width": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Circumferential width. A missing width must stay blank."
+      },
+      "Depth_Pct": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Keep the reported percentage independently of depth in mm."
+      },
+      "Depth_mm": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Keep the reported value even when a percentage also exists."
+      },
+      "Depth_Basis": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Use the applicable source setting unless an explicit row basis is supplied."
+      },
+      "Surface": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Orientation_Angle": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Crack axis angle. This is independent of clock position."
+      },
+      "Group_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Orientation": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Axial, circumferential or other reported crack direction."
+      },
+      "Deepest_Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Deepest_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Start_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Circumferential start. Keep the reported direction through 12 o’clock."
+      },
+      "End_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Circumferential end. Do not swap boundaries just to sort angles."
+      },
+      "Local_WT": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Local measurement for this indication. Keep separate from nominal WT."
+      },
+      "Remaining_WT": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Reported remaining wall at the indication."
+      },
+      "On_Bend": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Retain explicit Yes, No and unknown. Geometric overlap is a separate filter."
+      },
+      "GW_Association": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "SW_Association": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_Dent": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_ML": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_Crack": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_Gouge": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "Under_Sleeve": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "An observation alone cannot establish the repair target."
+      },
+      "Latitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Longitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Easting": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Northing": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Elevation": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Velocity": {
+        "type": "REAL",
+        "unit": "m/s",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Reported_US_GW": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_US_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_DS_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Profile_Reference": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Retain the supplied file or profile reference."
+      },
+      "Item_Number": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Original report item number. Keep leading zeros."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Filter by normalized type. Retain the original wording separately."
+      },
+      "Joint_Ref": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Resolve to a Joint row only if unique. Keep the source label."
+      },
+      "Anchor": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Use source default unless the record states a different axial reference."
+      },
+      "Position_Role": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Identify what a general clock column describes before drawing a box."
+      },
+      "Location": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep pipebody or weld location when present."
+      },
+      "Depth_Status": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Depth Status"
+      }
+    },
+    "Deferred_Rows": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "ID Key"
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Run Key"
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source ID"
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source Row"
+      },
+      "Feature_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Feature ID"
+      },
+      "Original_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Original Type"
+      },
+      "Reason": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Reason"
+      },
+      "Original_Row": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Original Row"
+      }
+    },
+    "Deformation": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected physical inspection."
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source worksheet or data stream. Optional for a manual repair."
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original row within the source worksheet."
+      },
+      "Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep signed report station. Interpret its role before calculating a center."
+      },
+      "Original_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep original wording and a separate normalized Type for filtering."
+      },
+      "Feature_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep as text, including leading zeros. Labels can repeat."
+      },
+      "Joint_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the label as text. Link a span only when the match is unambiguous."
+      },
+      "Center_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Reported position. Use the confirmed clock role for the correct center, start or other point."
+      },
+      "Deepest_Position": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Deepest Position"
+      },
+      "Length": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Axial extent of the box, including circumferential cracks."
+      },
+      "Width": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Circumferential width. A missing width must stay blank."
+      },
+      "Depth_Pct": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Keep the reported percentage independently of depth in mm."
+      },
+      "Depth_mm": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Keep the reported value even when a percentage also exists."
+      },
+      "Depth_Basis": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Use the applicable source setting unless an explicit row basis is supplied."
+      },
+      "Apex_Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Absolute station of the reported apex, independent of the center."
+      },
+      "Apex_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Apex clock only. Do not substitute the center clock."
+      },
+      "Reported_Dent_Strain": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Keep separate from pipe bending strain."
+      },
+      "Wrinkle_Height": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Ovality_Pct": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Multiple_Apex": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "One reported apex plus this flag. No extra apex records."
+      },
+      "Off_Axis": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "Dent_in_Proximity": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "Start_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Circumferential start. Keep the reported direction through 12 o’clock."
+      },
+      "End_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Circumferential end. Do not swap boundaries just to sort angles."
+      },
+      "Surface": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Local_WT": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Local measurement for this indication. Keep separate from nominal WT."
+      },
+      "Remaining_WT": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Reported remaining wall at the indication."
+      },
+      "On_Bend": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Retain explicit Yes, No and unknown. Geometric overlap is a separate filter."
+      },
+      "GW_Association": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "SW_Association": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_Dent": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_ML": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_Crack": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_Gouge": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "Under_Sleeve": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "An observation alone cannot establish the repair target."
+      },
+      "Latitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Longitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Easting": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Northing": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Elevation": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Velocity": {
+        "type": "REAL",
+        "unit": "m/s",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Reported_US_GW": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_US_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_DS_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Profile_Reference": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Retain the supplied file or profile reference."
+      },
+      "Item_Number": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Original report item number. Keep leading zeros."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Filter by normalized type. Retain the original wording separately."
+      },
+      "Joint_Ref": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Resolve to a Joint row only if unique. Keep the source label."
+      },
+      "Anchor": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Use source default unless the record states a different axial reference."
+      },
+      "Position_Role": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Identify what a general clock column describes before drawing a box."
+      },
+      "Location": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep pipebody or weld location when present."
+      },
+      "Multiple_Dents": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep a separately reported or reviewed flag. Blank remains unknown."
+      },
+      "With_Ovality": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep a separately reported or reviewed flag. Blank remains unknown."
+      },
+      "Depth_Status": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Depth Status"
+      }
+    },
+    "GW_Evidence": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "ID Key"
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Run Key"
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source ID"
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source Row"
+      },
+      "Distance": {
+        "type": "REAL",
+        "unit": null,
+        "description": "Distance"
+      },
+      "Joint_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Joint ID"
+      },
+      "Feature_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Feature ID"
+      },
+      "Framework_Source": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Framework Source"
+      },
+      "Joint_Ref": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Joint Ref"
+      },
+      "Reason": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Reason"
+      },
+      "Reported": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Reported"
+      }
+    },
+    "GW_Strain": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected physical inspection."
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source worksheet or data stream. Optional for a manual repair."
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original row within the source worksheet."
+      },
+      "GW_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "The manual sheet requires this. Allow a verified weld station as an alternative."
+      },
+      "ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Source event label when supplied. GW_ID identifies the weld."
+      },
+      "GW_Strain": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "GW_H": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "GW_V": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "GW_Distance_m": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Actual weld station for distance-only reports. Existing manual sheet requires GW_ID."
+      },
+      "Orientation": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Read only a direction tied to the assessed weld."
+      }
+    },
+    "IMU": {
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source key identifies the run, sheet and native series. Use a separate key per window."
+      },
+      "Sample_Index": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original sample order within this source. Preserve repeated stations."
+      },
+      "Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Original signed station in metres. Retain the native sample order."
+      },
+      "Elevation": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Latitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Longitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Easting": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Northing": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Pitch": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Roll": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Heading": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Velocity": {
+        "type": "REAL",
+        "unit": "m/s",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep with the original sample. Preserve strain-only row notes with the source."
+      },
+      "Sample_Flag": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Optional if a gap, invalid reading or unresolved duplicate needs a mark."
+      }
+    },
+    "Joint": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected physical inspection."
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source worksheet or data stream. Optional for a manual repair."
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original row within the source worksheet."
+      },
+      "Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep signed report station. Interpret its role before calculating a center."
+      },
+      "Joint_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the supplied label. Determine the span from the applicable weld convention."
+      },
+      "Feature_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep as text, including leading zeros. Labels can repeat."
+      },
+      "OD": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "NWT": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "Seam_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the raw label. Distinguish seam geometry from ERW or another manufacturing process."
+      },
+      "Seam_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Single reported seam clock. Do not copy it into both end clocks."
+      },
+      "Reported_Length": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Reported joint length. Compare against adjacent weld stations."
+      },
+      "Estimated_WT": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Actual_WT": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Steel_Grade": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "SMYS": {
+        "type": "REAL",
+        "unit": "MPa",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "SMTS": {
+        "type": "REAL",
+        "unit": "MPa",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "UTS": {
+        "type": "REAL",
+        "unit": "MPa",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Seam_Clock_Start": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Seam at the start of this joint."
+      },
+      "Seam_Clock_End": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Seam at the end of this joint."
+      },
+      "Manufacturing_Process": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "MOP": {
+        "type": "REAL",
+        "unit": "MPa",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "MAOP": {
+        "type": "REAL",
+        "unit": "MPa",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Manufacture_Year": {
+        "type": "INTEGER",
+        "unit": "year",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Installation_Year": {
+        "type": "INTEGER",
+        "unit": "year",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Latitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Longitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Easting": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Northing": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Elevation": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Velocity": {
+        "type": "REAL",
+        "unit": "m/s",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Reported_US_GW": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_US_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_DS_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Item_Number": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Original report item number. Keep leading zeros."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Original_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Reported class on the Pipeline sheet. Route GW, bend, landmark and structure rows separately."
+      },
+      "Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Filter by normalized type. Retain the original wording separately."
+      },
+      "Reported_Joint_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Retain if the GW identifier supplies a different effective joint label."
+      },
+      "Joint_ID_Source": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Identify the selected matching convention."
+      },
+      "WT_Change": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "A compound GW record can also describe a thickness transition."
+      },
+      "End_Condition": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Mark a confirmed break or open end. Never fabricate the next GW."
+      },
+      "Filled_Properties": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Field-level provenance for filled properties. No automatic assignment from pipeline reference lists."
+      }
+    },
+    "Landmark": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected physical inspection."
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source worksheet or data stream. Optional for a manual repair."
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original row within the source worksheet."
+      },
+      "Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep signed report station. Interpret its role before calculating a center."
+      },
+      "Joint_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the supplied label. Determine the span from the applicable weld convention."
+      },
+      "Feature_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep as text, including leading zeros. Labels can repeat."
+      },
+      "Name": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Coating": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Condition": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Center_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Reported position. Use the confirmed clock role for the correct center, start or other point."
+      },
+      "Start_Position": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Start Position"
+      },
+      "End_Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Landmark_Length": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Latitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Longitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Easting": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Northing": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Elevation": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Velocity": {
+        "type": "REAL",
+        "unit": "m/s",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Reported_US_GW": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_US_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_DS_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Item_Number": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Original report item number. Keep leading zeros."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Original_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Reported class on the Pipeline sheet. Route GW, bend, landmark and structure rows separately."
+      },
+      "Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Filter by normalized type. Retain the original wording separately."
+      },
+      "Joint_Ref": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Resolve to a Joint row only if unique. Keep the source label."
+      },
+      "Anchor": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Use source default unless the record states a different axial reference."
+      }
+    },
+    "Metal_Loss": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected physical inspection."
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source worksheet or data stream. Optional for a manual repair."
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original row within the source worksheet."
+      },
+      "Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep signed report station. Interpret its role before calculating a center."
+      },
+      "Original_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep original wording and a separate normalized Type for filtering."
+      },
+      "Feature_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep as text, including leading zeros. Labels can repeat."
+      },
+      "Joint_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the label as text. Link a span only when the match is unambiguous."
+      },
+      "Center_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Reported position. Use the confirmed clock role for the correct center, start or other point."
+      },
+      "Length": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Axial extent of the box, including circumferential cracks."
+      },
+      "Width": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Circumferential width. A missing width must stay blank."
+      },
+      "Depth_Pct": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Keep the reported percentage independently of depth in mm."
+      },
+      "Depth_mm": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Keep the reported value even when a percentage also exists."
+      },
+      "Depth_Basis": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Use the applicable source setting unless an explicit row basis is supplied."
+      },
+      "Record_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Individual or Cluster. Never merge on distance alone."
+      },
+      "Cluster_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Preserve original code. Match inside one run, report scope and method."
+      },
+      "Morphology": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Category": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Cluster_Method": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Surface": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Deepest_Distance": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Deepest_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Start_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Circumferential start. Keep the reported direction through 12 o’clock."
+      },
+      "End_Position": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Circumferential end. Do not swap boundaries just to sort angles."
+      },
+      "Local_WT": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Local measurement for this indication. Keep separate from nominal WT."
+      },
+      "Remaining_WT": {
+        "type": "REAL",
+        "unit": "mm",
+        "description": "Reported remaining wall at the indication."
+      },
+      "On_Bend": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Retain explicit Yes, No and unknown. Geometric overlap is a separate filter."
+      },
+      "GW_Association": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "SW_Association": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_Dent": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_ML": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_Crack": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "With_Gouge": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep reported or manual judgement. Blank is unknown, distinct from No."
+      },
+      "Under_Sleeve": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "An observation alone cannot establish the repair target."
+      },
+      "Latitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Longitude": {
+        "type": "REAL",
+        "unit": "deg",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Easting": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Northing": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Elevation": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Velocity": {
+        "type": "REAL",
+        "unit": "m/s",
+        "description": "Keep native measurements with source coordinate and unit settings."
+      },
+      "Reported_US_GW": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_US_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Reported_DS_GW_Offset": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Preserve source reference separately from computed offsets."
+      },
+      "Profile_Reference": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Retain the supplied file or profile reference."
+      },
+      "Item_Number": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Original report item number. Keep leading zeros."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Filter by normalized type. Retain the original wording separately."
+      },
+      "Joint_Ref": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Resolve to a Joint row only if unique. Keep the source label."
+      },
+      "Anchor": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Use source default unless the record states a different axial reference."
+      },
+      "Position_Role": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Identify what a general clock column describes before drawing a box."
+      },
+      "Location": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep pipebody or weld location when present."
+      },
+      "Parent_Ref": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Link one verified local cluster parent. Preserve original cluster label."
+      },
+      "Depth_Status": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Depth Status"
+      }
+    },
+    "Pipeline_Movement": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected physical inspection."
+      },
+      "Source_ID": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Source worksheet or data stream. Optional for a manual repair."
+      },
+      "Source_Row": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Original row within the source worksheet."
+      },
+      "ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Movement": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep measured metres or a bound with its qualifier. Current manual validation rejects a limit."
+      },
+      "Movement_Peak": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Station of peak movement, independent of the change peak."
+      },
+      "Start": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "End": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Conditional on the measurement or location method. See the table rules."
+      },
+      "Movement_H": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Movement_V": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Change": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Strain change in percentage points. Keep separate from a BSTR magnitude."
+      },
+      "Change_Station": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Station of peak strain change. Leave blank when unknown."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Change_H": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Change at its own peak. Preserve the independent orientation convention."
+      },
+      "Change_V": {
+        "type": "REAL",
+        "unit": "%",
+        "description": "Change at its own peak. Preserve the independent orientation convention."
+      },
+      "Change_Clock": {
+        "type": "TEXT",
+        "unit": "clock / deg",
+        "description": "Change at its own peak. Preserve the independent orientation convention."
+      },
+      "Movement_Qualifier": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep LT for < 0.20 m. Exclude bounds from measured-value averages."
+      },
+      "Movement_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Retain “Possible” when reported. Do not turn it into confirmed movement."
+      },
+      "BSTR_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Only from an explicit report reference. Never match by suffix alone."
+      },
+      "Movement_Original": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Movement Original"
+      }
+    },
+    "Repair": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Pipeline_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected pipeline."
+      },
+      "Reference_Run": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Reference Run"
+      },
+      "Start_m": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Only from documented repair information. Keep an observed sleeve in Landmark."
+      },
+      "End_m": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Only from documented repair information. Keep an observed sleeve in Landmark."
+      },
+      "Method": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Method"
+      },
+      "Vendor": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Vendor"
+      },
+      "Construction_Date": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Construction Date"
+      },
+      "Target_Joint": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Target Joint"
+      },
+      "Target_Table": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Target Table"
+      },
+      "Target_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Target Key"
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Only from documented repair information. Keep an observed sleeve in Landmark."
+      },
+      "Unaligned": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "1 for repairs from a different reference ILI."
+      }
+    },
+    "Sources": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Pipeline_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected pipeline."
+      },
+      "Run_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Optional for pipeline-level inputs."
+      },
+      "Report_Date": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the report revision date, separate from the inspection date."
+      },
+      "File_Name": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the name shown at import."
+      },
+      "File_Path": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the original or managed file reference."
+      },
+      "File_SHA256": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Detect identical content even after a rename."
+      },
+      "Worksheet": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Worksheet name or CSV stream."
+      },
+      "Import_Mode": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Manual template or vendor report."
+      },
+      "Data_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep one source per stream or worksheet scope."
+      },
+      "Role": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Primary, supplement, independent or reference."
+      },
+      "Source_Settings": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep the applied units, anchors, clock roles, direction signs and status, and CRS once per stream."
+      },
+      "Mapping": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Retain applied fields and their scopes. A mapping nickname alone cannot recover them."
+      },
+      "Imported_At": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Import timestamp in UTC."
+      },
+      "Revision": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Use the original revision label if supplied."
+      },
+      "Window_m": {
+        "type": "REAL",
+        "unit": "m",
+        "description": "Per strain stream. A 2 m window can have a 0.1 m step. Do not infer one from the other."
+      }
+    }
+  },
+  "context": {
+    "client": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Client": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Required for this row or project card."
+      }
+    },
+    "ili": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Pipeline_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected pipeline."
+      },
+      "ILI_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Original run label as text. Keep distinct from the internal run key."
+      },
+      "Vendor": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Required for this row or project card."
+      },
+      "Technology": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Required for this row or project card."
+      },
+      "Year": {
+        "type": "INTEGER",
+        "unit": "year",
+        "description": "Required on the ILI card. Use an actual date or supplied year."
+      },
+      "Vendor_Project_Number": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Inspection_Date": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep actual tool date if present. Never invent a month or day."
+      },
+      "Run_Name": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Suggest a short name from year, vendor and technology."
+      },
+      "Tool_Name": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Inspection card or import mode."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Inspection card or import mode."
+      },
+      "Import_Mode": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Inspection card or import mode."
+      }
+    },
+    "pipeline": {
+      "ID_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Local row key. Keep vendor identifiers separate."
+      },
+      "Client_Key": {
+        "type": "INTEGER",
+        "unit": null,
+        "description": "Selected client."
+      },
+      "Pipeline": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Required for this row or project card."
+      },
+      "Country": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Province_State": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Product": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Keep if supplied. Leave missing values empty."
+      },
+      "Pipeline_ID": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Optional project card only. Do not add to every tally row."
+      },
+      "Segment_Name": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Optional project card only. Do not add to every tally row."
+      },
+      "Start_Location": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Optional project card only. Do not add to every tally row."
+      },
+      "End_Location": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Optional project card only. Do not add to every tally row."
+      },
+      "Comment": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Optional project card only. Do not add to every tally row."
+      },
+      "Reference_Length_km": {
+        "type": "REAL",
+        "unit": "km",
+        "description": "Official length, separate from observed coverage."
+      },
+      "Property_Notes": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Retain declared values such as 7.6/6.5/12.4 for reference only."
+      },
+      "NPS": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "OD": {
+        "type": "TEXT",
+        "unit": "mm",
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "NWT": {
+        "type": "TEXT",
+        "unit": "mm",
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "Steel_Grade": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "SMYS": {
+        "type": "TEXT",
+        "unit": "MPa",
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "UTS": {
+        "type": "TEXT",
+        "unit": "MPa",
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "Seam_Type": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "Manufacturing_Process": {
+        "type": "TEXT",
+        "unit": null,
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "Manufacture_Year": {
+        "type": "TEXT",
+        "unit": "year",
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "Installation_Year": {
+        "type": "TEXT",
+        "unit": "year",
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "MOP": {
+        "type": "TEXT",
+        "unit": "MPa",
+        "description": "Pipeline reference text only. May list multiple values."
+      },
+      "MAOP": {
+        "type": "TEXT",
+        "unit": "MPa",
+        "description": "Pipeline reference text only. May list multiple values."
+      }
+    }
+  },
+  "dataframe": {
+    "reference": "Target_Ref",
+    "scope": "one invocation",
+    "required": [
+      "Target_Ref",
+      "Result_Name"
+    ],
+    "method": "Method column or method= argument",
+    "payload": [
+      "Result_Value",
+      "Assessment_Status",
+      "Result_Folder"
+    ],
+    "controls": [
+      "Update",
+      "Reason"
+    ]
+  }
+}

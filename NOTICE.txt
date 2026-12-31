@@ -1,0 +1,13 @@
+ILI Workspace and ILI Tool SDK
+Pipeline Integrity Platform
+
+Designed and developed by Derick (Dong Han)
+GitHub  @Derickhan1986
+https://github.com/Derickhan1986
+
+Copyright 2026 Derick (Dong Han). All rights reserved.
+
+Third-party components retain their own copyrights and license terms.
+This distribution includes CPython, Qt, PySide6, Shiboken6 and other
+Python packages. See runtime/LICENSE.txt, licenses/ and the package
+notices in runtime/Lib/site-packages for details.

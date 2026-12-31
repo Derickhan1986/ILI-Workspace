@@ -1,0 +1,21 @@
+{
+  "tool_id": "DEMO_DENT_001",
+  "tool_name": "Dent Data Printer",
+  "tool_version": "1.0.0",
+  "interface_version": "1.0",
+  "field_validation": "strict",
+  "description": "Print ID and length for each eligible Dent.",
+  "target": {
+    "table": "Features",
+    "entity": "Deformation",
+    "types": [
+      "Dent"
+    ]
+  },
+  "execution": {
+    "single": true,
+    "batch": true
+  },
+  "entry_point": "main.py",
+  "gui": false
+}

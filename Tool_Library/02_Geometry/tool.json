@@ -1,0 +1,21 @@
+{
+  "tool_id": "DEMO_GEOMETRY_002",
+  "tool_name": "Feature & Joint Demo",
+  "tool_version": "1.0.0",
+  "interface_version": "1.0",
+  "field_validation": "strict",
+  "description": "Multiply feature length by a user factor. Save a CSV. No engineering assessment.",
+  "target": {
+    "table": "Features",
+    "entity": "Deformation",
+    "types": [
+      "Dent"
+    ]
+  },
+  "execution": {
+    "single": true,
+    "batch": true
+  },
+  "entry_point": "main.py",
+  "gui": true
+}
